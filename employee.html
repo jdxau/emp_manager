@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+    ============================================
+    Employee Manager - Employee Dashboard
+    ============================================
+    This is the main dashboard for approved
+    employees. It displays their attendance
+    records and assigned tasks.
+    ============================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Employee Dashboard - View your attendance records and assigned tasks.">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    
+    <title>Employee Manager - Employee Dashboard</title>
+</head>
+<body>
+    <!--
+    ============================================
+    NAVIGATION BAR
+    Main navigation for employee dashboard.
+    ============================================
+    -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span class="brand-icon">👥</span>
+                <span class="brand-text">Employee Manager</span>
+            </a>
+            <div class="navbar-nav">
+                <span id="userDisplayName" style="margin-right: 1rem; color: var(--gray-600);"></span>
+                <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!--
+    ============================================
+    MAIN DASHBOARD LAYOUT
+    Two-column layout with sidebar and main content.
+    ============================================
+    -->
+    <div class="dashboard">
+        <!--
+        ============================================
+        SIDEBAR
+        Navigation menu for employee sections.
+        ============================================
+        -->
+        <aside class="sidebar">
+            <nav class="sidebar-menu">
+                <a href="#attendance" class="sidebar-item active" onclick="showSection('attendance')">
+                    📅 Attendance
+                </a>
+                <a href="#tasks" class="sidebar-item" onclick="showSection('tasks')">
+                    📋 My Tasks
+                </a>
+            </nav>
+        </aside>
+
+        <!--
+        ============================================
+        MAIN CONTENT AREA
+        Contains attendance and tasks sections.
+        ============================================
+        -->
+        <main class="main-content">
+            <!--
+            ============================================
+            PAGE HEADER
+            Welcome message and quick stats.
+            ============================================
+            -->
+            <div class="page-header">
+                <h1 class="page-title">Employee Dashboard</h1>
+                <p class="page-description">
+                    View your attendance records and assigned tasks
+                </p>
+            </div>
+
+            <!--
+            ============================================
+            ATTENDANCE SECTION
+            Displays attendance records marked by admin.
+            ============================================
+            -->
+            <section id="attendanceSection">
+                <div class="card">
+                    <div class="card-header flex-between">
+                        <h2 class="card-title">📅 Attendance Records</h2>
+                        <div>
+                            <select id="attendanceMonth" class="form-select" style="width: auto;" onchange="loadAttendance()">
+                                <option value="">This Month</option>
+                                <option value="-1">Last Month</option>
+                                <option value="-2">2 Months Ago</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Attendance Summary Cards -->
+                        <div class="attendance-grid" id="attendanceSummary" style="margin-bottom: 1.5rem;">
+                            <div class="attendance-card">
+                                <div class="attendance-status present" id="presentDays">0</div>
+                                <div class="attendance-label">Present Days</div>
+                            </div>
+                            <div class="attendance-card">
+                                <div class="attendance-status absent" id="absentDays">0</div>
+                                <div class="attendance-label">Absent Days</div>
+                            </div>
+                            <div class="attendance-card">
+                                <div class="attendance-status late" id="lateDays">0</div>
+                                <div class="attendance-label">Late Days</div>
+                            </div>
+                            <div class="attendance-card">
+                                <div class="attendance-status" style="color: var(--info-color);" id="totalHours">0</div>
+                                <div class="attendance-label">Total Hours</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Attendance Table -->
+                        <div class="table-container">
+                            <table class="table" id="attendanceTable">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Check In</th>
+                                        <th>Check Out</th>
+                                        <th>Work Hours</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceTableBody">
+                                    <!-- Attendance records will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Empty State -->
+                        <div id="attendanceEmpty" class="empty-state hidden">
+                            <div class="empty-state-icon">📅</div>
+                            <h3 class="empty-state-title">No Attendance Records</h3>
+                            <p class="empty-state-description">
+                                Your attendance records will appear here once marked by the admin.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!--
+            ============================================
+            TASKS SECTION
+            Displays tasks assigned by admin.
+            ============================================
+            -->
+            <section id="tasksSection" class="hidden">
+                <div class="card">
+                    <div class="card-header flex-between">
+                        <h2 class="card-title">📋 My Tasks</h2>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <select id="taskFilter" class="form-select" style="width: auto;" onchange="filterTasks()">
+                                <option value="all">All Tasks</option>
+                                <option value="pending">Pending</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                            <select id="taskSort" class="form-select" style="width: auto;" onchange="sortTasks()">
+                                <option value="due_date">Sort by Due Date</option>
+                                <option value="priority">Sort by Priority</option>
+                                <option value="created">Sort by Created</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Tasks Container -->
+                        <div id="tasksContainer">
+                            <!-- Task cards will be loaded here -->
+                        </div>
+                        
+                        <!-- Empty State -->
+                        <div id="tasksEmpty" class="empty-state hidden">
+                            <div class="empty-state-icon">📋</div>
+                            <h3 class="empty-state-title">No Tasks Assigned</h3>
+                            <p class="empty-state-description">
+                                You don't have any tasks assigned yet. Tasks will appear here when assigned by admin.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!--
+    ============================================
+    TASK DETAIL MODAL
+    Modal for viewing task details.
+    ============================================
+    -->
+    <div class="modal-overlay" id="taskModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTaskTitle">Task Details</h3>
+                <button type="button" class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalTaskBody">
+                <!-- Task details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!--
+    ============================================
+    JAVASCRIPT INCLUDES
+    ============================================
+    -->
+    <script src="script.js"></script>
+    
+    <!--
+    ============================================
+    PAGE-SPECIFIC JAVASCRIPT
+    Employee dashboard functionality.
+    ============================================
+    -->
+    <script>
+        // Store for tasks and attendance data
+        let tasksData = [];
+        let attendanceData = [];
+        let currentUser = null;
+        
+        /**
+         * Initialize dashboard on page load
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadAttendance();
+            loadTasks();
+        });
+        
+        /**
+         * Check authentication and redirect if necessary
+         */
+        function checkAuth() {
+            const session = sessionStorage.getItem('userSession');
+            
+            if (!session) {
+                window.location.href = 'auth.html';
+                return;
+            }
+            
+            currentUser = JSON.parse(session);
+            
+            // Display user name
+            document.getElementById('userDisplayName').textContent = 
+                `Welcome, ${currentUser.firstName} ${currentUser.lastName}`;
+            
+            // Check status
+            if (currentUser.role === 'admin') {
+                window.location.href = 'admin.html';
+                return;
+            }
+            
+            if (currentUser.status === 'pending') {
+                window.location.href = 'jobapplication.html';
+                return;
+            }
+            
+            if (currentUser.status === 'rejected') {
+                window.location.href = 'rejected.html';
+                return;
+            }
+        }
+        
+        /**
+         * Show specific section
+         * @param {string} section - Section name
+         */
+        function showSection(section) {
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show/hide sections
+            if (section === 'attendance') {
+                document.getElementById('attendanceSection').classList.remove('hidden');
+                document.getElementById('tasksSection').classList.add('hidden');
+            } else if (section === 'tasks') {
+                document.getElementById('attendanceSection').classList.add('hidden');
+                document.getElementById('tasksSection').classList.remove('hidden');
+            }
+        }
+        
+        /**
+         * Load attendance records
+         */
+        async function loadAttendance() {
+            // Simulate API call
+            // In production: fetch('api/getAttendance.php?userId=' + currentUser.userId)
+            
+            // Demo attendance data
+            attendanceData = generateDemoAttendance();
+            
+            renderAttendanceTable();
+            updateAttendanceSummary();
+        }
+        
+        /**
+         * Generate demo attendance data
+         * @returns {Array} - Attendance records
+         */
+        function generateDemoAttendance() {
+            const records = [];
+            const today = new Date();
+            const statuses = ['present', 'present', 'present', 'present', 'late', 'absent'];
+            
+            for (let i = 0; i < 14; i++) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                
+                // Skip weekends
+                if (date.getDay() === 0 || date.getDay() === 6) continue;
+                
+                const status = statuses[Math.floor(Math.random() * statuses.length)];
+                let checkIn = null;
+                let checkOut = null;
+                let workHours = 0;
+                
+                if (status === 'present') {
+                    checkIn = '09:00';
+                    checkOut = '17:30';
+                    workHours = 8.5;
+                } else if (status === 'late') {
+                    checkIn = '09:30';
+                    checkOut = '17:30';
+                    workHours = 8;
+                }
+                
+                records.push({
+                    date: date.toISOString().split('T')[0],
+                    status: status,
+                    checkIn: checkIn,
+                    checkOut: checkOut,
+                    workHours: workHours,
+                    notes: status === 'absent' ? 'Sick leave' : ''
+                });
+            }
+            
+            return records;
+        }
+        
+        /**
+         * Render attendance table
+         */
+        function renderAttendanceTable() {
+            const tbody = document.getElementById('attendanceTableBody');
+            const emptyState = document.getElementById('attendanceEmpty');
+            
+            if (attendanceData.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            
+            emptyState.classList.add('hidden');
+            
+            tbody.innerHTML = attendanceData.map(record => {
+                const statusBadge = getStatusBadge(record.status);
+                return `
+                    <tr>
+                        <td>${formatDate(record.date)}</td>
+                        <td>${statusBadge}</td>
+                        <td>${record.checkIn || '-'}</td>
+                        <td>${record.checkOut || '-'}</td>
+                        <td>${record.workHours ? record.workHours + ' hrs' : '-'}</td>
+                        <td>${record.notes || '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        /**
+         * Update attendance summary cards
+         */
+        function updateAttendanceSummary() {
+            const present = attendanceData.filter(r => r.status === 'present').length;
+            const absent = attendanceData.filter(r => r.status === 'absent').length;
+            const late = attendanceData.filter(r => r.status === 'late').length;
+            const totalHours = attendanceData.reduce((sum, r) => sum + (r.workHours || 0), 0);
+            
+            document.getElementById('presentDays').textContent = present;
+            document.getElementById('absentDays').textContent = absent;
+            document.getElementById('lateDays').textContent = late;
+            document.getElementById('totalHours').textContent = totalHours.toFixed(1);
+        }
+        
+        /**
+         * Load tasks assigned to employee
+         */
+        async function loadTasks() {
+            // Simulate API call
+            // In production: fetch('api/getTasks.php?userId=' + currentUser.userId)
+            
+            // Demo tasks data
+            tasksData = generateDemoTasks();
+            
+            renderTasks();
+        }
+        
+        /**
+         * Generate demo tasks data
+         * @returns {Array} - Tasks list
+         */
+        function generateDemoTasks() {
+            const today = new Date();
+            
+            return [
+                {
+                    id: 1,
+                    title: 'Complete Project Documentation',
+                    description: 'Write comprehensive documentation for the new feature implementation including API references and user guides.',
+                    priority: 'high',
+                    status: 'in_progress',
+                    dueDate: new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                    category: 'Documentation',
+                    progress: 45,
+                    createdAt: today.toISOString()
+                },
+                {
+                    id: 2,
+                    title: 'Code Review Session',
+                    description: 'Conduct code review for the development team pull requests and provide feedback.',
+                    priority: 'medium',
+                    status: 'pending',
+                    dueDate: new Date(today.getTime() + 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                    category: 'Development',
+                    progress: 0,
+                    createdAt: today.toISOString()
+                },
+                {
+                    id: 3,
+                    title: 'Update Security Protocols',
+                    description: 'Review and update the security protocols document with the latest compliance requirements.',
+                    priority: 'urgent',
+                    status: 'pending',
+                    dueDate: new Date(today.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                    category: 'Security',
+                    progress: 0,
+                    createdAt: today.toISOString()
+                },
+                {
+                    id: 4,
+                    title: 'Team Meeting Preparation',
+                    description: 'Prepare presentation slides for the weekly team meeting.',
+                    priority: 'low',
+                    status: 'completed',
+                    dueDate: new Date(today.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                    category: 'Administrative',
+                    progress: 100,
+                    createdAt: today.toISOString()
+                }
+            ];
+        }
+        
+        /**
+         * Render tasks list
+         */
+        function renderTasks() {
+            const container = document.getElementById('tasksContainer');
+            const emptyState = document.getElementById('tasksEmpty');
+            
+            // Apply filter
+            let filteredTasks = tasksData;
+            const filter = document.getElementById('taskFilter').value;
+            
+            if (filter !== 'all') {
+                filteredTasks = tasksData.filter(t => t.status === filter);
+            }
+            
+            // Apply sort
+            const sort = document.getElementById('taskSort').value;
+            if (sort === 'due_date') {
+                filteredTasks.sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
+            } else if (sort === 'priority') {
+                const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+                filteredTasks.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+            }
+            
+            if (filteredTasks.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            
+            emptyState.classList.add('hidden');
+            
+            container.innerHTML = filteredTasks.map(task => {
+                const priorityBadge = getPriorityBadge(task.priority);
+                const statusBadge = getStatusBadge(task.status);
+                const dueDate = formatDate(task.dueDate);
+                const isOverdue = new Date(task.dueDate) < new Date() && task.status !== 'completed';
+                
+                return `
+                    <div class="task-card priority-${task.priority}" onclick="showTaskDetail(${task.id})">
+                        <div class="task-header">
+                            <h3 class="task-title">${task.title}</h3>
+                            <div style="display: flex; gap: 0.5rem;">
+                                ${priorityBadge}
+                                ${statusBadge}
+                            </div>
+                        </div>
+                        <p class="task-description">${task.description}</p>
+                        <div class="task-meta">
+                            <div class="task-meta-item">
+                                📅 Due: <span style="${isOverdue ? 'color: var(--danger-color);' : ''}">${dueDate}${isOverdue ? ' (Overdue)' : ''}</span>
+                            </div>
+                            <div class="task-meta-item">
+                                📁 ${task.category}
+                            </div>
+                            <div class="task-meta-item">
+                                📊 Progress: ${task.progress}%
+                            </div>
+                        </div>
+                        <div class="progress" style="margin-top: 1rem;">
+                            <div class="progress-bar ${task.progress === 100 ? 'success' : ''}" style="width: ${task.progress}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        /**
+         * Filter tasks by status
+         */
+        function filterTasks() {
+            renderTasks();
+        }
+        
+        /**
+         * Sort tasks
+         */
+        function sortTasks() {
+            renderTasks();
+        }
+        
+        /**
+         * Show task detail modal
+         * @param {number} taskId - Task ID
+         */
+        function showTaskDetail(taskId) {
+            const task = tasksData.find(t => t.id === taskId);
+            if (!task) return;
+            
+            document.getElementById('modalTaskTitle').textContent = task.title;
+            document.getElementById('modalTaskBody').innerHTML = `
+                <div style="display: grid; gap: 1rem;">
+                    <div>
+                        <label style="font-weight: 600; color: var(--gray-500); font-size: 0.875rem;">Description</label>
+                        <p style="margin-top: 0.25rem;">${task.description}</p>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label style="font-weight: 600; color: var(--gray-500); font-size: 0.875rem;">Priority</label>
+                            <p style="margin-top: 0.25rem;">${getPriorityBadge(task.priority)}</p>
+                        </div>
+                        <div>
+                            <label style="font-weight: 600; color: var(--gray-500); font-size: 0.875rem;">Status</label>
+                            <p style="margin-top: 0.25rem;">${getStatusBadge(task.status)}</p>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label style="font-weight: 600; color: var(--gray-500); font-size: 0.875rem;">Due Date</label>
+                            <p style="margin-top: 0.25rem;">${formatDate(task.dueDate)}</p>
+                        </div>
+                        <div>
+                            <label style="font-weight: 600; color: var(--gray-500); font-size: 0.875rem;">Category</label>
+                            <p style="margin-top: 0.25rem;">${task.category}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="font-weight: 600; color: var(--gray-500); font-size: 0.875rem;">Progress</label>
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-top: 0.25rem;">
+                            <div class="progress" style="flex: 1;">
+                                <div class="progress-bar ${task.progress === 100 ? 'success' : ''}" style="width: ${task.progress}%"></div>
+                            </div>
+                            <span>${task.progress}%</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('taskModal').classList.add('active');
+        }
+        
+        /**
+         * Close modal
+         */
+        function closeModal() {
+            document.getElementById('taskModal').classList.remove('active');
+        }
+        
+        /**
+         * Get priority badge HTML
+         * @param {string} priority - Priority level
+         * @returns {string} - Badge HTML
+         */
+        function getPriorityBadge(priority) {
+            const labels = { low: 'Low', medium: 'Medium', high: 'High', urgent: 'Urgent' };
+            return `<span class="badge badge-${priority}">${labels[priority]}</span>`;
+        }
+        
+        /**
+         * Get status badge HTML
+         * @param {string} status - Status value
+         * @returns {string} - Badge HTML
+         */
+        function getStatusBadge(status) {
+            const config = {
+                pending: { class: 'warning', label: 'Pending' },
+                in_progress: { class: 'info', label: 'In Progress' },
+                completed: { class: 'success', label: 'Completed' },
+                present: { class: 'success', label: 'Present' },
+                absent: { class: 'danger', label: 'Absent' },
+                late: { class: 'warning', label: 'Late' }
+            };
+            const { class: badgeClass, label } = config[status] || { class: 'secondary', label: status };
+            return `<span class="badge badge-${badgeClass}">${label}</span>`;
+        }
+        
+        /**
+         * Format date for display
+         * @param {string} dateString - Date string
+         * @returns {string} - Formatted date
+         */
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        
+        /**
+         * Logout function
+         */
+        function logout() {
+            sessionStorage.removeItem('userSession');
+            window.location.href = 'index.html';
+        }
+        
+        // Close modal on outside click
+        document.getElementById('taskModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

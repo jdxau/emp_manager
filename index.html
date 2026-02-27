@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+    ============================================
+    Employee Manager - Homepage
+    ============================================
+    This is the main landing page for the Employee 
+    Manager application. It serves as the entry 
+    point for all users and provides navigation 
+    to the authentication system.
+    ============================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Employee Manager - A simple and efficient employee management system for tracking attendance, tasks, and job applications.">
+    <meta name="keywords" content="employee management, attendance tracking, task management, HR system">
+    <meta name="author" content="Employee Manager Team">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    
+    <title>Employee Manager - Home</title>
+</head>
+<body>
+    <!--
+    ============================================
+    NAVIGATION BAR
+    Main navigation that appears on all pages.
+    Contains the application logo and quick links.
+    ============================================
+    -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <!-- Application Logo and Brand -->
+            <a href="index.html" class="navbar-brand">
+                <span class="brand-icon">👥</span>
+                <span class="brand-text">Employee Manager</span>
+            </a>
+            
+            <!-- Navigation Links -->
+            <div class="navbar-nav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="auth.html" class="btn btn-primary">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!--
+    ============================================
+    HERO SECTION
+    Main landing section with welcome message
+    and call-to-action buttons.
+    ============================================
+    -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Main Welcome Title -->
+                <h1 class="hero-title">
+                    Welcome to Employee Manager
+                </h1>
+                
+                <!-- Subtitle Description -->
+                <p class="hero-subtitle">
+                    A simple and efficient solution for managing employees, 
+                    tracking attendance, assigning tasks, and processing 
+                    job applications. Streamline your workforce management 
+                    with our intuitive platform.
+                </p>
+                
+                <!-- Call-to-Action Buttons -->
+                <div class="hero-buttons">
+                    <a href="auth.html" class="btn btn-primary btn-lg">
+                        Get Started
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--
+    ============================================
+    FEATURES SECTION
+    Highlights the main features of the system
+    for visitors to understand the capabilities.
+    ============================================
+    -->
+    <section id="features" class="section" style="padding: 4rem 0; background-color: white;">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="text-center mb-lg">
+                <h2 class="page-title" style="font-size: 2rem;">
+                    Key Features
+                </h2>
+                <p class="page-description" style="max-width: 600px; margin: 1rem auto 0;">
+                    Our employee management system provides all the essential tools 
+                    you need to effectively manage your workforce.
+                </p>
+            </div>
+            
+            <!-- Features Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                
+                <!-- Feature 1: Attendance Tracking -->
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📅</div>
+                        <h3 class="card-title" style="margin-bottom: 0.5rem;">Attendance Tracking</h3>
+                        <p style="color: var(--gray-600); font-size: 0.9rem;">
+                            Monitor employee attendance with daily check-in and check-out 
+                            records. Track present days, absences, and late arrivals 
+                            with comprehensive reporting.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Feature 2: Task Management -->
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                        <h3 class="card-title" style="margin-bottom: 0.5rem;">Task Management</h3>
+                        <p style="color: var(--gray-600); font-size: 0.9rem;">
+                            Assign tasks to employees with priority levels, due dates, 
+                            and detailed descriptions. Track progress and completion 
+                            status in real-time.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Feature 3: Job Applications -->
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📝</div>
+                        <h3 class="card-title" style="margin-bottom: 0.5rem;">Job Applications</h3>
+                        <p style="color: var(--gray-600); font-size: 0.9rem;">
+                            Streamline your hiring process with digital job applications. 
+                            Review candidate applications and approve or reject them 
+                            directly through the system.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Feature 4: Role-Based Access -->
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🔐</div>
+                        <h3 class="card-title" style="margin-bottom: 0.5rem;">Role-Based Access</h3>
+                        <p style="color: var(--gray-600); font-size: 0.9rem;">
+                            Separate admin and employee dashboards ensure appropriate 
+                            access control. Admins manage the system while employees 
+                            focus on their tasks.
+                        </p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!--
+    ============================================
+    HOW IT WORKS SECTION
+    Explains the workflow for new users.
+    ============================================
+    -->
+    <section class="section" style="padding: 4rem 0; background-color: var(--gray-50);">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="text-center mb-lg">
+                <h2 class="page-title" style="font-size: 2rem;">
+                    How It Works
+                </h2>
+                <p class="page-description" style="max-width: 600px; margin: 1rem auto 0;">
+                    Getting started with Employee Manager is simple. Follow these 
+                    steps to begin managing your workforce efficiently.
+                </p>
+            </div>
+            
+            <!-- Steps -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div style="width: 60px; height: 60px; background-color: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1rem;">
+                        1
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem;">Create Account</h3>
+                    <p style="color: var(--gray-600); font-size: 0.9rem;">
+                        Sign up with your email and basic information to create 
+                        your account on the platform.
+                    </p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div style="width: 60px; height: 60px; background-color: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1rem;">
+                        2
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem;">Apply for Position</h3>
+                    <p style="color: var(--gray-600); font-size: 0.9rem;">
+                        Submit your job application with your details and wait 
+                        for admin approval to join the team.
+                    </p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div style="width: 60px; height: 60px; background-color: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1rem;">
+                        3
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem;">Get Approved</h3>
+                    <p style="color: var(--gray-600); font-size: 0.9rem;">
+                        Once approved, access your employee dashboard to view 
+                        tasks and attendance records.
+                    </p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="text-center">
+                    <div style="width: 60px; height: 60px; background-color: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1rem;">
+                        4
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem;">Start Working</h3>
+                    <p style="color: var(--gray-600); font-size: 0.9rem;">
+                        Complete assigned tasks, track your attendance, and 
+                        collaborate with your team effectively.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!--
+    ============================================
+    FOOTER SECTION
+    Contains copyright and additional links.
+    ============================================
+    -->
+    <footer style="background-color: var(--gray-800); color: var(--gray-300); padding: 2rem 0;">
+        <div class="container">
+            <div class="flex-between" style="flex-wrap: wrap; gap: 1rem;">
+                <!-- Copyright Information -->
+                <div>
+                    <p style="margin: 0;">
+                        &copy; 2024 Employee Manager. All rights reserved.
+                    </p>
+                </div>
+                
+                <!-- Footer Links -->
+                <div style="display: flex; gap: 2rem;">
+                    <a href="#" style="color: var(--gray-400);">Privacy Policy</a>
+                    <a href="#" style="color: var(--gray-400);">Terms of Service</a>
+                    <a href="#" style="color: var(--gray-400);">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!--
+    ============================================
+    JAVASCRIPT INCLUDES
+    Load the main JavaScript file for functionality.
+    ============================================
+    -->
+    <script src="script.js"></script>
+    
+    <!--
+    ============================================
+    PAGE-SPECIFIC JAVASCRIPT
+    Check if user is already logged in and redirect.
+    ============================================
+    -->
+    <script>
+        // Check authentication status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user session exists
+            checkSessionAndRedirect();
+        });
+        
+        /**
+         * Check if user has an active session
+         * Redirect to appropriate dashboard if logged in
+         */
+        function checkSessionAndRedirect() {
+            const session = sessionStorage.getItem('userSession');
+            if (session) {
+                const userData = JSON.parse(session);
+                
+                // Redirect based on user role and status
+                if (userData.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else if (userData.status === 'pending') {
+                    window.location.href = 'jobapplication.html';
+                } else if (userData.status === 'approved') {
+                    window.location.href = 'employee.html';
+                } else if (userData.status === 'rejected') {
+                    window.location.href = 'rejected.html';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

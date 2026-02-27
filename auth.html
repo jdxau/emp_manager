@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+    ============================================
+    Employee Manager - Authentication Page
+    ============================================
+    This page handles user authentication including
+    both login and signup functionality. Users can
+    choose to sign up as Employee or Admin.
+    ============================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Employee Manager Login - Sign in to access your employee dashboard or create a new account.">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    
+    <title>Employee Manager - Login</title>
+</head>
+<body>
+    <!--
+    ============================================
+    AUTHENTICATION CONTAINER
+    Main container for the authentication forms.
+    Contains both login and signup forms with tabs.
+    ============================================
+    -->
+    <div class="auth-container">
+        <div class="card auth-card slide-up">
+            <!--
+            ============================================
+            AUTHENTICATION HEADER
+            Logo and welcome message for the auth page.
+            ============================================
+            -->
+            <div class="auth-header">
+                <a href="index.html" class="auth-logo">
+                    👥 Employee Manager
+                </a>
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">
+                    Sign in to your account or create a new one
+                </p>
+            </div>
+            
+            <!--
+            ============================================
+            AUTHENTICATION TABS
+            Tabs to switch between login and signup forms.
+            ============================================
+            -->
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="loginTab" onclick="switchTab('login')">
+                    Login
+                </button>
+                <button type="button" class="auth-tab" id="signupTab" onclick="switchTab('signup')">
+                    Sign Up
+                </button>
+            </div>
+            
+            <!--
+            ============================================
+            ALERT CONTAINER
+            Container for displaying error/success messages.
+            ============================================
+            -->
+            <div id="alertContainer"></div>
+            
+            <!--
+            ============================================
+            LOGIN FORM
+            Form for existing users to authenticate.
+            ============================================
+            -->
+            <form id="loginForm" class="auth-form">
+                <!-- Username/Email Input -->
+                <div class="form-group">
+                    <label for="loginUsername" class="form-label">
+                        Username or Email
+                    </label>
+                    <input 
+                        type="text" 
+                        id="loginUsername" 
+                        name="username" 
+                        class="form-input" 
+                        placeholder="Enter your username or email"
+                        required
+                        autocomplete="username"
+                    >
+                    <span class="form-error" id="loginUsernameError"></span>
+                </div>
+                
+                <!-- Password Input -->
+                <div class="form-group">
+                    <label for="loginPassword" class="form-label">
+                        Password
+                    </label>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        name="password" 
+                        class="form-input" 
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+                    <span class="form-error" id="loginPasswordError"></span>
+                </div>
+                
+                <!-- Remember Me Checkbox -->
+                <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input 
+                        type="checkbox" 
+                        id="rememberMe" 
+                        name="remember"
+                        style="width: auto;"
+                    >
+                    <label for="rememberMe" style="font-weight: normal; margin: 0;">
+                        Remember me
+                    </label>
+                </div>
+                
+                <!-- Submit Button -->
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" id="loginBtn">
+                        Sign In
+                    </button>
+                </div>
+                
+                <!-- Demo Credentials Info -->
+                <div class="alert alert-info" style="margin-top: 1rem;">
+                    <strong>Demo Accounts:</strong><br>
+                    Admin: admin / admin123<br>
+                    Employee: jsmith / password123
+                </div>
+            </form>
+            
+            <!--
+            ============================================
+            SIGNUP FORM
+            Form for new users to create an account.
+            Hidden by default, shown when signup tab is clicked.
+            ============================================
+            -->
+            <form id="signupForm" class="auth-form hidden">
+                <!-- Username Input -->
+                <div class="form-group">
+                    <label for="signupUsername" class="form-label">
+                        Username
+                    </label>
+                    <input 
+                        type="text" 
+                        id="signupUsername" 
+                        name="username" 
+                        class="form-input" 
+                        placeholder="Choose a username"
+                        required
+                        autocomplete="username"
+                        minlength="3"
+                        maxlength="50"
+                    >
+                    <span class="form-error" id="signupUsernameError"></span>
+                    <span class="form-helper">
+                        Username must be 3-50 characters, letters and numbers only
+                    </span>
+                </div>
+                
+                <!-- Email Input -->
+                <div class="form-group">
+                    <label for="signupEmail" class="form-label">
+                        Email Address
+                    </label>
+                    <input 
+                        type="email" 
+                        id="signupEmail" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="Enter your email"
+                        required
+                        autocomplete="email"
+                    >
+                    <span class="form-error" id="signupEmailError"></span>
+                </div>
+                
+                <!-- Password Input -->
+                <div class="form-group">
+                    <label for="signupPassword" class="form-label">
+                        Password
+                    </label>
+                    <input 
+                        type="password" 
+                        id="signupPassword" 
+                        name="password" 
+                        class="form-input" 
+                        placeholder="Create a password"
+                        required
+                        autocomplete="new-password"
+                        minlength="8"
+                    >
+                    <span class="form-error" id="signupPasswordError"></span>
+                    <span class="form-helper">
+                        Password must be at least 8 characters with uppercase, lowercase, and number
+                    </span>
+                </div>
+                
+                <!-- Confirm Password Input -->
+                <div class="form-group">
+                    <label for="signupConfirmPassword" class="form-label">
+                        Confirm Password
+                    </label>
+                    <input 
+                        type="password" 
+                        id="signupConfirmPassword" 
+                        name="confirmPassword" 
+                        class="form-input" 
+                        placeholder="Confirm your password"
+                        required
+                        autocomplete="new-password"
+                    >
+                    <span class="form-error" id="signupConfirmPasswordError"></span>
+                </div>
+                
+                <!-- Role Selection -->
+                <div class="form-group">
+                    <label for="signupRole" class="form-label">
+                        Account Type
+                    </label>
+                    <select id="signupRole" name="role" class="form-select" required>
+                        <option value="">Select account type</option>
+                        <option value="employee">Employee</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                    <span class="form-error" id="signupRoleError"></span>
+                    <span class="form-helper">
+                        Employees need approval before accessing the system
+                    </span>
+                </div>
+                
+                <!-- First Name Input -->
+                <div class="form-group">
+                    <label for="signupFirstName" class="form-label">
+                        First Name
+                    </label>
+                    <input 
+                        type="text" 
+                        id="signupFirstName" 
+                        name="firstName" 
+                        class="form-input" 
+                        placeholder="Enter your first name"
+                        required
+                        autocomplete="given-name"
+                    >
+                </div>
+                
+                <!-- Last Name Input -->
+                <div class="form-group">
+                    <label for="signupLastName" class="form-label">
+                        Last Name
+                    </label>
+                    <input 
+                        type="text" 
+                        id="signupLastName" 
+                        name="lastName" 
+                        class="form-input" 
+                        placeholder="Enter your last name"
+                        required
+                        autocomplete="family-name"
+                    >
+                </div>
+                
+                <!-- Submit Button -->
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" id="signupBtn">
+                        Create Account
+                    </button>
+                </div>
+            </form>
+            
+            <!--
+            ============================================
+            AUTHENTICATION FOOTER
+            Back to home link and additional options.
+            ============================================
+            -->
+            <div class="auth-footer">
+                <p>
+                    <a href="index.html">← Back to Home</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!--
+    ============================================
+    JAVASCRIPT INCLUDES
+    Load the main JavaScript file for functionality.
+    ============================================
+    -->
+    <script src="script.js"></script>
+    
+    <!--
+    ============================================
+    PAGE-SPECIFIC JAVASCRIPT
+    Authentication page functionality.
+    ============================================
+    -->
+    <script>
+        /**
+         * Switch between login and signup tabs
+         * @param {string} tab - 'login' or 'signup'
+         */
+        function switchTab(tab) {
+            const loginTab = document.getElementById('loginTab');
+            const signupTab = document.getElementById('signupTab');
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const alertContainer = document.getElementById('alertContainer');
+            
+            // Clear any existing alerts
+            alertContainer.innerHTML = '';
+            
+            if (tab === 'login') {
+                // Show login form
+                loginTab.classList.add('active');
+                signupTab.classList.remove('active');
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                // Show signup form
+                loginTab.classList.remove('active');
+                signupTab.classList.add('active');
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+            }
+        }
+        
+        /**
+         * Display an alert message
+         * @param {string} message - The message to display
+         * @param {string} type - Alert type: 'success', 'danger', 'warning', 'info'
+         */
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type}" style="margin: 1rem;">
+                    ${message}
+                </div>
+            `;
+        }
+        
+        /**
+         * Show field error
+         * @param {string} fieldId - The input field ID
+         * @param {string} message - Error message
+         */
+        function showFieldError(fieldId, message) {
+            const errorElement = document.getElementById(fieldId + 'Error');
+            const inputElement = document.getElementById(fieldId);
+            if (errorElement) {
+                errorElement.textContent = message;
+            }
+            if (inputElement) {
+                inputElement.classList.add('error');
+            }
+        }
+        
+        /**
+         * Clear all field errors
+         */
+        function clearErrors() {
+            document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+            document.querySelectorAll('.form-input.error').forEach(el => el.classList.remove('error'));
+        }
+        
+        /**
+         * Validate login form
+         * @returns {boolean} - True if valid
+         */
+        function validateLoginForm() {
+            clearErrors();
+            let isValid = true;
+            
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!username) {
+                showFieldError('loginUsername', 'Username is required');
+                isValid = false;
+            }
+            
+            if (!password) {
+                showFieldError('loginPassword', 'Password is required');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        /**
+         * Validate signup form
+         * @returns {boolean} - True if valid
+         */
+        function validateSignupForm() {
+            clearErrors();
+            let isValid = true;
+            
+            const username = document.getElementById('signupUsername').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            const role = document.getElementById('signupRole').value;
+            const firstName = document.getElementById('signupFirstName').value.trim();
+            const lastName = document.getElementById('signupLastName').value.trim();
+            
+            // Username validation
+            if (!username) {
+                showFieldError('signupUsername', 'Username is required');
+                isValid = false;
+            } else if (username.length < 3) {
+                showFieldError('signupUsername', 'Username must be at least 3 characters');
+                isValid = false;
+            } else if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+                showFieldError('signupUsername', 'Username can only contain letters, numbers, and underscores');
+                isValid = false;
+            }
+            
+            // Email validation
+            if (!email) {
+                showFieldError('signupEmail', 'Email is required');
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showFieldError('signupEmail', 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Password validation
+            if (!password) {
+                showFieldError('signupPassword', 'Password is required');
+                isValid = false;
+            } else if (password.length < 8) {
+                showFieldError('signupPassword', 'Password must be at least 8 characters');
+                isValid = false;
+            } else if (!/[A-Z]/.test(password)) {
+                showFieldError('signupPassword', 'Password must contain at least one uppercase letter');
+                isValid = false;
+            } else if (!/[a-z]/.test(password)) {
+                showFieldError('signupPassword', 'Password must contain at least one lowercase letter');
+                isValid = false;
+            } else if (!/[0-9]/.test(password)) {
+                showFieldError('signupPassword', 'Password must contain at least one number');
+                isValid = false;
+            }
+            
+            // Confirm password validation
+            if (!confirmPassword) {
+                showFieldError('signupConfirmPassword', 'Please confirm your password');
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                showFieldError('signupConfirmPassword', 'Passwords do not match');
+                isValid = false;
+            }
+            
+            // Role validation
+            if (!role) {
+                showFieldError('signupRole', 'Please select an account type');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        /**
+         * Handle login form submission
+         * @param {Event} event - Form submit event
+         */
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            if (!validateLoginForm()) {
+                return;
+            }
+            
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing in...';
+            
+            const formData = {
+                username: document.getElementById('loginUsername').value.trim(),
+                password: document.getElementById('loginPassword').value,
+                remember: document.getElementById('rememberMe').checked
+            };
+            
+            try {
+                // Simulate API call (replace with actual API call)
+                const result = await simulateLogin(formData);
+                
+                if (result.success) {
+                    // Store session data
+                    const sessionData = {
+                        userId: result.user.id,
+                        username: result.user.username,
+                        role: result.user.role,
+                        status: result.user.status,
+                        firstName: result.user.firstName,
+                        lastName: result.user.lastName,
+                        email: result.user.email
+                    };
+                    
+                    sessionStorage.setItem('userSession', JSON.stringify(sessionData));
+                    
+                    showAlert('Login successful! Redirecting...', 'success');
+                    
+                    // Redirect based on role and status
+                    setTimeout(() => {
+                        if (result.user.role === 'admin') {
+                            window.location.href = 'admin.html';
+                        } else if (result.user.status === 'pending') {
+                            window.location.href = 'jobapplication.html';
+                        } else if (result.user.status === 'approved') {
+                            window.location.href = 'employee.html';
+                        } else if (result.user.status === 'rejected') {
+                            window.location.href = 'rejected.html';
+                        }
+                    }, 1000);
+                } else {
+                    showAlert(result.error || 'Login failed. Please try again.', 'danger');
+                }
+            } catch (error) {
+                showAlert('An error occurred. Please try again.', 'danger');
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Sign In';
+            }
+        }
+        
+        /**
+         * Handle signup form submission
+         * @param {Event} event - Form submit event
+         */
+        async function handleSignup(event) {
+            event.preventDefault();
+            
+            if (!validateSignupForm()) {
+                return;
+            }
+            
+            const signupBtn = document.getElementById('signupBtn');
+            signupBtn.disabled = true;
+            signupBtn.textContent = 'Creating account...';
+            
+            const formData = {
+                username: document.getElementById('signupUsername').value.trim(),
+                email: document.getElementById('signupEmail').value.trim(),
+                password: document.getElementById('signupPassword').value,
+                role: document.getElementById('signupRole').value,
+                firstName: document.getElementById('signupFirstName').value.trim(),
+                lastName: document.getElementById('signupLastName').value.trim()
+            };
+            
+            try {
+                // Simulate API call (replace with actual API call)
+                const result = await simulateSignup(formData);
+                
+                if (result.success) {
+                    showAlert('Account created successfully! Please sign in.', 'success');
+                    
+                    // Switch to login tab after successful signup
+                    setTimeout(() => {
+                        switchTab('login');
+                        // Pre-fill username
+                        document.getElementById('loginUsername').value = formData.username;
+                    }, 1500);
+                } else {
+                    showAlert(result.error || 'Signup failed. Please try again.', 'danger');
+                }
+            } catch (error) {
+                showAlert('An error occurred. Please try again.', 'danger');
+            } finally {
+                signupBtn.disabled = false;
+                signupBtn.textContent = 'Create Account';
+            }
+        }
+        
+        /**
+         * Simulate login API call
+         * Replace this with actual API call to api/login.php
+         * @param {Object} data - Login credentials
+         * @returns {Promise<Object>} - Login result
+         */
+        async function simulateLogin(data) {
+            // Demo credentials
+            const demoUsers = {
+                'admin': { id: 1, username: 'admin', role: 'admin', status: 'active', firstName: 'System', lastName: 'Admin', email: 'admin@company.com' },
+                'jsmith': { id: 2, username: 'jsmith', role: 'employee', status: 'approved', firstName: 'John', lastName: 'Smith', email: 'jsmith@company.com' },
+                'mjohnson': { id: 3, username: 'mjohnson', role: 'employee', status: 'approved', firstName: 'Mary', lastName: 'Johnson', email: 'mjohnson@company.com' }
+            };
+            
+            // Simulate network delay
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            const user = demoUsers[data.username];
+            
+            if (user && (data.password === 'admin123' || data.password === 'password123')) {
+                return { success: true, user: user };
+            }
+            
+            return { success: false, error: 'Invalid username or password' };
+        }
+        
+        /**
+         * Simulate signup API call
+         * Replace this with actual API call to api/register.php
+         * @param {Object} data - Registration data
+         * @returns {Promise<Object>} - Registration result
+         */
+        async function simulateSignup(data) {
+            // Simulate network delay
+            await new Promise(resolve => setTimeout(resolve, 800));
+            
+            // Check if username already exists (demo check)
+            const existingUsers = ['admin', 'jsmith', 'mjohnson'];
+            if (existingUsers.includes(data.username.toLowerCase())) {
+                return { success: false, error: 'Username already exists' };
+            }
+            
+            // For demo, always succeed
+            return { 
+                success: true, 
+                user: { 
+                    id: Date.now(), 
+                    username: data.username, 
+                    role: data.role,
+                    status: data.role === 'admin' ? 'active' : 'pending',
+                    firstName: data.firstName,
+                    lastName: data.lastName,
+                    email: data.email
+                }
+            };
+        }
+        
+        // Initialize event listeners when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login form submission
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            
+            // Signup form submission
+            document.getElementById('signupForm').addEventListener('submit', handleSignup);
+            
+            // Check if user is already logged in
+            const session = sessionStorage.getItem('userSession');
+            if (session) {
+                const userData = JSON.parse(session);
+                if (userData.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else if (userData.status === 'pending') {
+                    window.location.href = 'jobapplication.html';
+                } else if (userData.status === 'approved') {
+                    window.location.href = 'employee.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

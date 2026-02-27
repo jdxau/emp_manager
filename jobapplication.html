@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+    ============================================
+    Employee Manager - Job Application Page
+    ============================================
+    This page allows newly registered employees
+    to submit their job application for review.
+    Admin can approve or reject the application.
+    ============================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Submit your job application to join our team. Fill out the application form and wait for approval.">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    
+    <title>Employee Manager - Job Application</title>
+</head>
+<body>
+    <!--
+    ============================================
+    NAVIGATION BAR
+    Main navigation with logout functionality.
+    ============================================
+    -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span class="brand-icon">👥</span>
+                <span class="brand-text">Employee Manager</span>
+            </a>
+            <div class="navbar-nav">
+                <span id="userDisplayName" style="margin-right: 1rem; color: var(--gray-600);"></span>
+                <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!--
+    ============================================
+    MAIN CONTENT
+    Job application form and status display.
+    ============================================
+    -->
+    <main class="main-content" style="min-height: calc(100vh - 60px); padding: 2rem;">
+        <div class="application-container">
+            
+            <!--
+            ============================================
+            PAGE HEADER
+            Title and instructions for the application.
+            ============================================
+            -->
+            <div class="application-header">
+                <h1 class="page-title">Job Application</h1>
+                <p class="page-description">
+                    Complete the form below to apply for a position. 
+                    Your application will be reviewed by our admin team.
+                </p>
+            </div>
+            
+            <!--
+            ============================================
+            APPLICATION STATUS
+            Display the current status of the application.
+            Shown after form submission or for returning users.
+            ============================================
+            -->
+            <div id="applicationStatus" class="hidden">
+                <!-- Status will be dynamically inserted here -->
+            </div>
+            
+            <!--
+            ============================================
+            APPLICATION FORM
+            Form for submitting job application details.
+            ============================================
+            -->
+            <div id="applicationFormContainer">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Application Details</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Alert Container -->
+                        <div id="alertContainer"></div>
+                        
+                        <form id="applicationForm">
+                            <!-- Position Applied For -->
+                            <div class="form-group">
+                                <label for="position" class="form-label">
+                                    Position Applied For <span style="color: var(--danger-color);">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="position" 
+                                    name="position" 
+                                    class="form-input" 
+                                    placeholder="e.g., Software Developer, Marketing Manager"
+                                    required
+                                >
+                                <span class="form-error" id="positionError"></span>
+                            </div>
+                            
+                            <!-- Department -->
+                            <div class="form-group">
+                                <label for="department" class="form-label">
+                                    Department <span style="color: var(--danger-color);">*</span>
+                                </label>
+                                <select id="department" name="department" class="form-select" required>
+                                    <option value="">Select a department</option>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Sales">Sales</option>
+                                    <option value="Human Resources">Human Resources</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Operations">Operations</option>
+                                    <option value="Customer Support">Customer Support</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="form-error" id="departmentError"></span>
+                            </div>
+                            
+                            <!-- Years of Experience -->
+                            <div class="form-group">
+                                <label for="experience" class="form-label">
+                                    Years of Experience <span style="color: var(--danger-color);">*</span>
+                                </label>
+                                <select id="experience" name="experience" class="form-select" required>
+                                    <option value="">Select experience level</option>
+                                    <option value="0">No experience (Entry Level)</option>
+                                    <option value="1">1 year</option>
+                                    <option value="2">2 years</option>
+                                    <option value="3">3 years</option>
+                                    <option value="4">4 years</option>
+                                    <option value="5">5 years</option>
+                                    <option value="6-10">6-10 years</option>
+                                    <option value="10+">10+ years</option>
+                                </select>
+                                <span class="form-error" id="experienceError"></span>
+                            </div>
+                            
+                            <!-- Expected Salary -->
+                            <div class="form-group">
+                                <label for="expectedSalary" class="form-label">
+                                    Expected Annual Salary (USD)
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="expectedSalary" 
+                                    name="expectedSalary" 
+                                    class="form-input" 
+                                    placeholder="e.g., 75000"
+                                    min="0"
+                                    step="1000"
+                                >
+                                <span class="form-helper">
+                                    This is negotiable and will be discussed during the interview process.
+                                </span>
+                            </div>
+                            
+                            <!-- Education Level -->
+                            <div class="form-group">
+                                <label for="education" class="form-label">
+                                    Highest Education Level
+                                </label>
+                                <select id="education" name="education" class="form-select">
+                                    <option value="">Select education level</option>
+                                    <option value="High School">High School Diploma</option>
+                                    <option value="Associate">Associate Degree</option>
+                                    <option value="Bachelor">Bachelor's Degree</option>
+                                    <option value="Master">Master's Degree</option>
+                                    <option value="Doctorate">Doctorate Degree</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Skills -->
+                            <div class="form-group">
+                                <label for="skills" class="form-label">
+                                    Skills & Qualifications
+                                </label>
+                                <textarea 
+                                    id="skills" 
+                                    name="skills" 
+                                    class="form-textarea" 
+                                    placeholder="List your relevant skills, certifications, and qualifications (e.g., JavaScript, Project Management, AWS Certified)"
+                                    rows="3"
+                                ></textarea>
+                                <span class="form-helper">
+                                    Separate multiple skills with commas.
+                                </span>
+                            </div>
+                            
+                            <!-- Cover Letter -->
+                            <div class="form-group">
+                                <label for="coverLetter" class="form-label">
+                                    Cover Letter
+                                </label>
+                                <textarea 
+                                    id="coverLetter" 
+                                    name="coverLetter" 
+                                    class="form-textarea" 
+                                    placeholder="Tell us why you're interested in this position and what makes you a great fit for our team..."
+                                    rows="5"
+                                ></textarea>
+                                <span class="form-helper">
+                                    Explain your interest in the position and highlight relevant experience.
+                                </span>
+                            </div>
+                            
+                            <!-- Availability Date -->
+                            <div class="form-group">
+                                <label for="availabilityDate" class="form-label">
+                                    Earliest Start Date
+                                </label>
+                                <input 
+                                    type="date" 
+                                    id="availabilityDate" 
+                                    name="availabilityDate" 
+                                    class="form-input"
+                                >
+                            </div>
+                            
+                            <!-- Referral Source -->
+                            <div class="form-group">
+                                <label for="referralSource" class="form-label">
+                                    How did you hear about us?
+                                </label>
+                                <select id="referralSource" name="referralSource" class="form-select">
+                                    <option value="">Select an option</option>
+                                    <option value="Job Board">Job Board (Indeed, LinkedIn, etc.)</option>
+                                    <option value="Company Website">Company Website</option>
+                                    <option value="Referral">Employee Referral</option>
+                                    <option value="Social Media">Social Media</option>
+                                    <option value="Career Fair">Career Fair</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Terms and Conditions -->
+                            <div class="form-group" style="margin-top: 1.5rem;">
+                                <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-weight: normal;">
+                                    <input 
+                                        type="checkbox" 
+                                        id="agreeTerms" 
+                                        name="agreeTerms"
+                                        style="margin-top: 0.25rem;"
+                                        required
+                                    >
+                                    <span>
+                                        I certify that all information provided is accurate and complete. 
+                                        I understand that any false statements may result in disqualification 
+                                        or termination if hired.
+                                    </span>
+                                </label>
+                                <span class="form-error" id="agreeTermsError"></span>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="form-group" style="margin-top: 1.5rem;">
+                                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" id="submitBtn">
+                                    Submit Application
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!--
+    ============================================
+    FOOTER
+    ============================================
+    -->
+    <footer style="background-color: var(--gray-800); color: var(--gray-300); padding: 1.5rem 0; text-align: center;">
+        <div class="container">
+            <p>&copy; 2024 Employee Manager. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!--
+    ============================================
+    JAVASCRIPT INCLUDES
+    ============================================
+    -->
+    <script src="script.js"></script>
+    
+    <!--
+    ============================================
+    PAGE-SPECIFIC JAVASCRIPT
+    Job application functionality.
+    ============================================
+    -->
+    <script>
+        /**
+         * Check user session on page load
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthAndLoadApplication();
+        });
+        
+        /**
+         * Check authentication and load existing application
+         */
+        async function checkAuthAndLoadApplication() {
+            const session = sessionStorage.getItem('userSession');
+            
+            if (!session) {
+                // Redirect to login if not authenticated
+                window.location.href = 'auth.html';
+                return;
+            }
+            
+            const userData = JSON.parse(session);
+            
+            // Display user name
+            document.getElementById('userDisplayName').textContent = 
+                `Welcome, ${userData.firstName} ${userData.lastName}`;
+            
+            // If admin, redirect to admin page
+            if (userData.role === 'admin') {
+                window.location.href = 'admin.html';
+                return;
+            }
+            
+            // Check for existing application
+            const application = await checkExistingApplication(userData.userId);
+            
+            if (application) {
+                displayApplicationStatus(application);
+            }
+        }
+        
+        /**
+         * Check for existing job application
+         * @param {number} userId - User ID to check
+         * @returns {Promise<Object|null>} - Application data or null
+         */
+        async function checkExistingApplication(userId) {
+            // Simulate API call - replace with actual API call
+            // In production: fetch('api/getApplication.php?userId=' + userId)
+            
+            const savedApplication = localStorage.getItem('jobApplication_' + userId);
+            if (savedApplication) {
+                return JSON.parse(savedApplication);
+            }
+            return null;
+        }
+        
+        /**
+         * Display application status
+         * @param {Object} application - Application data
+         */
+        function displayApplicationStatus(application) {
+            const statusContainer = document.getElementById('applicationStatus');
+            const formContainer = document.getElementById('applicationFormContainer');
+            
+            let statusClass = '';
+            let statusIcon = '';
+            let statusMessage = '';
+            let additionalInfo = '';
+            
+            switch (application.status) {
+                case 'pending':
+                    statusClass = 'pending';
+                    statusIcon = '⏳';
+                    statusMessage = 'Your application is under review';
+                    additionalInfo = `
+                        <p style="margin-top: 1rem;">
+                            Submitted on: ${formatDate(application.submittedAt)}
+                        </p>
+                        <p style="margin-top: 0.5rem; color: var(--gray-500);">
+                            Our team will review your application and get back to you soon.
+                            Please check back later for updates.
+                        </p>
+                    `;
+                    break;
+                    
+                case 'approved':
+                    statusClass = 'approved';
+                    statusIcon = '✅';
+                    statusMessage = 'Congratulations! Your application has been approved';
+                    additionalInfo = `
+                        <p style="margin-top: 1rem;">
+                            Welcome to the team! You can now access your employee dashboard.
+                        </p>
+                        <a href="employee.html" class="btn btn-primary" style="margin-top: 1rem;">
+                            Go to Dashboard
+                        </a>
+                    `;
+                    // Update session status
+                    updateSessionStatus('approved');
+                    break;
+                    
+                case 'rejected':
+                    statusClass = 'rejected';
+                    statusIcon = '❌';
+                    statusMessage = 'Your application was not approved';
+                    additionalInfo = `
+                        <p style="margin-top: 1rem;">
+                            We're sorry, but your application was not approved at this time.
+                        </p>
+                        <p style="margin-top: 0.5rem; color: var(--gray-500);">
+                            ${application.adminNotes || 'Thank you for your interest. You may apply again in the future.'}
+                        </p>
+                    `;
+                    // Update session status
+                    updateSessionStatus('rejected');
+                    break;
+            }
+            
+            statusContainer.innerHTML = `
+                <div class="application-status ${statusClass}">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">${statusIcon}</div>
+                    <h2 style="margin-bottom: 0.5rem;">${statusMessage}</h2>
+                    ${additionalInfo}
+                </div>
+            `;
+            
+            statusContainer.classList.remove('hidden');
+            
+            // Hide form if application is already submitted
+            if (application.status === 'pending' || application.status === 'rejected') {
+                formContainer.classList.add('hidden');
+            }
+        }
+        
+        /**
+         * Update session status
+         * @param {string} status - New status
+         */
+        function updateSessionStatus(status) {
+            const session = sessionStorage.getItem('userSession');
+            if (session) {
+                const userData = JSON.parse(session);
+                userData.status = status;
+                sessionStorage.setItem('userSession', JSON.stringify(userData));
+            }
+        }
+        
+        /**
+         * Handle form submission
+         */
+        document.getElementById('applicationForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            
+            const session = JSON.parse(sessionStorage.getItem('userSession'));
+            
+            const formData = {
+                userId: session.userId,
+                position: document.getElementById('position').value.trim(),
+                department: document.getElementById('department').value,
+                experience: document.getElementById('experience').value,
+                expectedSalary: document.getElementById('expectedSalary').value,
+                education: document.getElementById('education').value,
+                skills: document.getElementById('skills').value.trim(),
+                coverLetter: document.getElementById('coverLetter').value.trim(),
+                availabilityDate: document.getElementById('availabilityDate').value,
+                referralSource: document.getElementById('referralSource').value,
+                status: 'pending',
+                submittedAt: new Date().toISOString()
+            };
+            
+            try {
+                // Simulate API call - replace with actual API call
+                // In production: fetch('api/submitApplication.php', { method: 'POST', body: JSON.stringify(formData) })
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Save to localStorage for demo
+                localStorage.setItem('jobApplication_' + session.userId, JSON.stringify(formData));
+                
+                showAlert('Application submitted successfully!', 'success');
+                
+                // Display pending status
+                setTimeout(() => {
+                    displayApplicationStatus(formData);
+                }, 1000);
+                
+            } catch (error) {
+                showAlert('An error occurred. Please try again.', 'danger');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Application';
+            }
+        });
+        
+        /**
+         * Validate the application form
+         * @returns {boolean} - True if valid
+         */
+        function validateForm() {
+            clearErrors();
+            let isValid = true;
+            
+            const position = document.getElementById('position').value.trim();
+            const department = document.getElementById('department').value;
+            const experience = document.getElementById('experience').value;
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+            
+            if (!position) {
+                showFieldError('position', 'Please enter the position you are applying for');
+                isValid = false;
+            }
+            
+            if (!department) {
+                showFieldError('department', 'Please select a department');
+                isValid = false;
+            }
+            
+            if (!experience) {
+                showFieldError('experience', 'Please select your experience level');
+                isValid = false;
+            }
+            
+            if (!agreeTerms) {
+                showFieldError('agreeTerms', 'You must agree to the terms and conditions');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        /**
+         * Display alert message
+         * @param {string} message - Alert message
+         * @param {string} type - Alert type
+         */
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            alertContainer.innerHTML = `
+                <div class="alert alert-${type}">
+                    ${message}
+                </div>
+            `;
+        }
+        
+        /**
+         * Show field error
+         * @param {string} fieldId - Field ID
+         * @param {string} message - Error message
+         */
+        function showFieldError(fieldId, message) {
+            const errorElement = document.getElementById(fieldId + 'Error');
+            const inputElement = document.getElementById(fieldId);
+            if (errorElement) {
+                errorElement.textContent = message;
+            }
+            if (inputElement) {
+                inputElement.classList.add('error');
+            }
+        }
+        
+        /**
+         * Clear all field errors
+         */
+        function clearErrors() {
+            document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+            document.querySelectorAll('.form-input.error, .form-select.error').forEach(el => el.classList.remove('error'));
+        }
+        
+        /**
+         * Format date for display
+         * @param {string} dateString - ISO date string
+         * @returns {string} - Formatted date
+         */
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+        
+        /**
+         * Logout function
+         */
+        function logout() {
+            sessionStorage.removeItem('userSession');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

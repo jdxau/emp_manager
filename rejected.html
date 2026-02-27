@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+    ============================================
+    Employee Manager - Application Rejected Page
+    ============================================
+    This page is shown when a user's job application
+    has been rejected by the admin.
+    ============================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your job application has been reviewed.">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    
+    <title>Employee Manager - Application Status</title>
+</head>
+<body>
+    <!--
+    ============================================
+    NAVIGATION BAR
+    ============================================
+    -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span class="brand-icon">👥</span>
+                <span class="brand-text">Employee Manager</span>
+            </a>
+            <div class="navbar-nav">
+                <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!--
+    ============================================
+    MAIN CONTENT
+    ============================================
+    -->
+    <main style="min-height: calc(100vh - 60px); display: flex; align-items: center; justify-content: center; padding: 2rem;">
+        <div class="card" style="max-width: 500px; width: 100%; text-align: center;">
+            <div class="card-body" style="padding: 3rem;">
+                <!-- Rejection Icon -->
+                <div style="font-size: 5rem; margin-bottom: 1.5rem;">
+                    ❌
+                </div>
+                
+                <!-- Title -->
+                <h1 style="font-size: 1.75rem; color: var(--danger-color); margin-bottom: 1rem;">
+                    Application Not Approved
+                </h1>
+                
+                <!-- Message -->
+                <p style="color: var(--gray-600); margin-bottom: 2rem; line-height: 1.7;">
+                    We're sorry to inform you that your job application was not approved 
+                    at this time. This doesn't mean the end of the road - we encourage 
+                    you to review your qualifications and apply again in the future.
+                </p>
+                
+                <!-- Additional Info -->
+                <div class="alert alert-info" style="text-align: left; margin-bottom: 2rem;">
+                    <strong>What you can do:</strong>
+                    <ul style="margin: 0.5rem 0 0 1.5rem;">
+                        <li>Review your skills and experience</li>
+                        <li>Consider other positions that match your qualifications</li>
+                        <li>Apply again after gaining more experience</li>
+                    </ul>
+                </div>
+                
+                <!-- Actions -->
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="index.html" class="btn btn-primary">
+                        Return Home
+                    </a>
+                    <button class="btn btn-outline" onclick="logout()">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!--
+    ============================================
+    JAVASCRIPT
+    ============================================
+    -->
+    <script src="script.js"></script>
+    <script>
+        /**
+         * Logout function
+         */
+        function logout() {
+            sessionStorage.removeItem('userSession');
+            window.location.href = 'index.html';
+        }
+        
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const session = sessionStorage.getItem('userSession');
+            
+            if (!session) {
+                window.location.href = 'auth.html';
+                return;
+            }
+            
+            const userData = JSON.parse(session);
+            
+            // If admin, redirect to admin page
+            if (userData.role === 'admin') {
+                window.location.href = 'admin.html';
+            }
+            
+            // If approved, redirect to employee page
+            if (userData.status === 'approved') {
+                window.location.href = 'employee.html';
+            }
+        });
+    </script>
+</body>
+</html>
